@@ -75,11 +75,12 @@ const jsonLd = {
       ...priceSpec(o.prix, o.fromPrice),
       itemOffered: { "@type": "Service", name: `Ouverture ${o.label.toLowerCase()}` },
     })),
+    // Pas d'itemOffered de type Product : Google le lirait comme une fiche produit
+    // et exigerait des avis ou une note (alerte Search Console du 26/11/2026).
     ...fournitures.map((f) => ({
       "@type": "Offer",
-      name: f.label,
+      name: `Fourniture — ${f.label}`,
       ...priceSpec(f.prix, f.fromPrice),
-      itemOffered: { "@type": "Product", name: f.label },
     })),
   ],
 };

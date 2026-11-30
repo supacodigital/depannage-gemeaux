@@ -10,5 +10,6 @@ export default defineConfig([
       "@next/next/no-img-element": "off",
     },
   },
-  globalIgnores([".next/**", "out/**"]),
+  // nouveaudoc/ contient les sauvegardes du site en ligne (fichiers déjà compilés).
+  globalIgnores([".next/**", "out/**", "nouveaudoc/**"]),
 ]);
