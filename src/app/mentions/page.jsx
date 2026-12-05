@@ -171,6 +171,10 @@ const sections = [
           l&apos;utilisateur. Un cookie est un fichier de petite taille qui enregistre des informations relatives à la
           navigation. L&apos;utilisateur peut configurer son navigateur pour refuser les cookies.
         </p>
+        <p>
+          La fréquentation du site est mesurée avec Umami, un outil de statistiques hébergé par Supaco
+          Digital, qui ne dépose aucun cookie et ne conserve aucune donnée permettant d&apos;identifier un visiteur.
+        </p>
       </>
     ),
   },

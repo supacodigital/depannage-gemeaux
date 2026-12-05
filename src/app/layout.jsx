@@ -49,6 +49,8 @@ export default function RootLayout({ children }) {
     <html lang="fr" className={`${barlow.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SETUP }} />
+        {/* Mesure d'audience Umami (auto-hébergée par Supaco Digital, sans cookie). */}
+        <script defer src="https://stats.supaco-digital.com/script.js" data-website-id="4d241bae-b17f-422f-a289-4dfaaea5b51c" />
       </head>
       <body>
         <a href="#main-content" className="skip-link">
