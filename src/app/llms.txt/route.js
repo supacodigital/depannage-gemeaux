@@ -1,4 +1,4 @@
-import { SITE_URL, business, documents, listeVilles } from "@/data/site";
+import { SITE_URL, business, documents, lannion, listeVilles } from "@/data/site";
 import { conditions, formatPrix, forfait, fournitures, horsForfait, ouvertures, paiement } from "@/data/tarifs";
 import { faq } from "@/data/faq";
 
@@ -17,6 +17,7 @@ export function GET() {
 ## Secteurs d'intervention
 
 - Secteurs principaux : ${listeVilles(business.sectors.main)} (siège à ${address.city})
+- Autour de Lannion : ${listeVilles(lannion.communes)}
 - Secteurs secondaires : ${listeVilles(business.sectors.secondary)}
 - Plus largement : l'ouest des Côtes-d'Armor
 

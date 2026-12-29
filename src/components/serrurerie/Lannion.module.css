@@ -1,0 +1,190 @@
+/* Section « Lannion » de la page Serrurerie : fond bleu, panneau d'entrée de ville
+   (le même que « Secteurs d'intervention ») et prix du forfait. */
+
+.section {
+  /* Arrivée par l'ancre #lannion : sur mobile, l'en-tête est plus haut que la marge de la section. */
+  scroll-margin-top: 2.4rem;
+  padding: var(--space-section) var(--gutter);
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(4rem, 2.4rem + 3vw, 6.4rem);
+  max-width: var(--width-wide);
+  margin: 0 auto;
+}
+
+.top {
+  display: grid;
+  gap: 4rem;
+}
+
+.text {
+  display: grid;
+  align-content: center;
+  gap: 2.4rem;
+}
+
+.prose {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 60ch;
+  color: var(--color-on-dark-soft);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/* --- Panneau et communes voisines --- */
+
+.lieux {
+  display: grid;
+  align-content: center;
+  gap: 2.4rem;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  padding: 2.4rem 2rem;
+  border: 0.6rem solid var(--color-red);
+  border-radius: var(--radius-icon);
+  background: var(--color-white);
+  box-shadow: 0 0 0 0.5rem var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 2.6rem + 3.6vw, 7.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.communes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.communes li {
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--color-line-on-dark);
+  border-radius: var(--radius-btn);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* --- Forfait --- */
+
+.forfait {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.forfaitTitle {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.prix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.4rem;
+  border-top: 2px solid var(--color-white);
+}
+
+.prix > div {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--color-line-on-dark);
+}
+
+.prix dt {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.prix dd {
+  color: var(--color-on-dark-soft);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.note {
+  max-width: 64ch;
+  color: var(--color-on-dark-soft);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem 3.2rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-on-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--duration-hover) ease;
+}
+
+.link > svg {
+  font-size: 0.75em;
+  transition: translate var(--duration-hover) var(--ease-out);
+}
+
+/* Le contour global est rouge : invisible sur le bleu (1,8:1). */
+.section :focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: var(--color-white);
+  }
+
+  .link:hover > svg {
+    translate: 0.3rem 0;
+  }
+}
+
+/* --- Points de rupture --- */
+
+@media (min-width: 640px) {
+  .prix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 8rem;
+  }
+
+  .sign {
+    min-height: 14rem;
+  }
+}

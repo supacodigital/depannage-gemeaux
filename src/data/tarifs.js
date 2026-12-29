@@ -36,6 +36,10 @@ export const ouvertures = [
   { label: "Coffre-fort", prix: 480, fromPrice: true },
 ];
 
+// Fourchette des ouvertures de porte (hors coffre-fort, vendu « à partir de »).
+const prixOuverturesPorte = ouvertures.filter((o) => !o.fromPrice).map((o) => o.prix);
+export const ouverturesPorte = { min: Math.min(...prixOuverturesPorte), max: Math.max(...prixOuverturesPorte) };
+
 export const fournitures = [
   { label: "Cylindre", prix: 78, note: "92 € au-delà de 80 mm" },
   { label: "Cylindre de sécurité", prix: 180, fromPrice: true },

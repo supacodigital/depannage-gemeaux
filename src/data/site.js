@@ -52,6 +52,22 @@ export const business = {
 // Toutes les villes desservies, principales en tête.
 export const cities = [...business.sectors.main, ...business.sectors.secondary];
 
+// Communes voisines de Lannion (à moins de 10 km du siège), toutes dans la zone du forfait des CGV.
+// Affichées sur la page Serrurerie, et reprises dans la FAQ, les données structurées et llms.txt.
+export const lannion = {
+  communes: [
+    "Perros-Guirec",
+    "Trébeurden",
+    "Trégastel",
+    "Pleumeur-Bodou",
+    "Ploubezre",
+    "Louannec",
+    "Ploulec'h",
+    "Rospez",
+    "Saint-Quay-Perros",
+  ],
+};
+
 // « Lannion, Guingamp et Callac » : liste française avec « et » final.
 export function listeVilles(villes = cities) {
   return villes.length < 2 ? villes.join("") : `${villes.slice(0, -1).join(", ")} et ${villes.at(-1)}`;
@@ -76,7 +92,7 @@ export const mainNav = [
 // Les mentions légales (noindex) n'y figurent pas : un sitemap ne liste que des pages à indexer.
 export const pages = [
   { path: "/", priority: 1.0, changeFrequency: "monthly", lastModified: "2026-11-13" },
-  { path: "/serrurerie", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-15" },
+  { path: "/serrurerie", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-29" },
   { path: "/tarifs", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-15" },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly", lastModified: "2026-11-15" },
   { path: "/apropos", priority: 0.6, changeFrequency: "yearly", lastModified: "2026-11-15" },

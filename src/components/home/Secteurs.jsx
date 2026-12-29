@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { business } from "@/data/site";
+import Icon from "@/components/ui/Icon";
 import SectionHead from "@/components/ui/SectionHead";
 import styles from "./Secteurs.module.css";
 
@@ -34,10 +37,16 @@ export default function Secteurs() {
           </ul>
         </div>
 
-        <p className={styles.note}>
-          Basé à {business.address.city}. Vous êtes un peu plus loin ? Appelez : il vous dit tout de suite s&apos;il peut
-          venir.
-        </p>
+        <div className={styles.foot}>
+          <p className={styles.note}>
+            Basé à {business.address.city}. Vous êtes un peu plus loin ? Appelez : il vous dit tout de suite s&apos;il
+            peut venir.
+          </p>
+          <Link href="/serrurerie#lannion" className={styles.link}>
+            Votre serrurier à Lannion et alentours
+            <Icon icon={faArrowRight} />
+          </Link>
+        </div>
       </div>
     </section>
   );

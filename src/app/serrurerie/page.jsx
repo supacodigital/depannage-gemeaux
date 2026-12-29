@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { SITE_URL, business, cities, listeVilles } from "@/data/site";
+import { SITE_URL, business, cities, lannion, listeVilles } from "@/data/site";
 import { faq } from "@/data/faq";
 import { services } from "@/data/services";
+import { forfait } from "@/data/tarifs";
 import { BUSINESS_ID, pageMetadata } from "@/lib/seo";
 import PageHero, { HeroLink } from "@/components/ui/PageHero";
 import SectionHead from "@/components/ui/SectionHead";
@@ -10,12 +11,14 @@ import CallButton from "@/components/ui/CallButton";
 import AppelFinal from "@/components/ui/AppelFinal";
 import Icon from "@/components/ui/Icon";
 import Faq from "@/components/serrurerie/Faq";
+import Lannion from "@/components/serrurerie/Lannion";
 import JsonLd from "@/components/seo/JsonLd";
 import styles from "./page.module.css";
 
+// Cette page vise « serrurier lannion » ; l'accueil, lui, porte déjà « serrurier guingamp » : ne pas le changer pour Lannion.
 export const metadata = pageMetadata({
-  title: "Serrurerie urgence Lannion et Guingamp — Dépannage Gémeaux",
-  description: `Serrurier d'urgence 24h/24 à ${listeVilles(business.sectors.main)} : ouverture de porte claquée, changement de serrure, sécurisation après effraction. Intervient aussi à ${listeVilles(business.sectors.secondary)}.`,
+  title: "Serrurier à Lannion 24h/24, ouverture de porte — Dépannage Gémeaux",
+  description: `Serrurier à ${listeVilles(business.sectors.main)}, 24h/24 et 7j/7 : porte claquée, serrure à changer, effraction. Forfait de ${forfait.min} € à ${forfait.max} €, annoncé avant le déplacement.`,
   path: "/serrurerie",
   ogDescription: `Ouverture de porte, changement de serrure, sécurisation. Intervention 24h/24 à ${listeVilles(cities)}.`,
 });
@@ -30,7 +33,7 @@ const jsonLd = {
       name: "Dépannage serrurerie d'urgence",
       serviceType: "Serrurerie",
       provider: { "@id": BUSINESS_ID },
-      areaServed: cities.map((name) => ({ "@type": "City", name })),
+      areaServed: [...cities, ...lannion.communes].map((name) => ({ "@type": "City", name })),
       availableChannel: {
         "@type": "ServiceChannel",
         servicePhone: { "@type": "ContactPoint", telephone: business.phone.e164, contactType: "Dépannage 24h/24" },
@@ -62,7 +65,7 @@ const faits = [
 ];
 
 // Page Serrurerie : la situation du visiteur, puis ce que Jérémy fait (les interventions),
-// comment il travaille, et les questions fréquentes.
+// comment il travaille, son secteur de Lannion (prix compris), et les questions fréquentes.
 export default function SerrureriePage() {
   return (
     <main id="main-content">
@@ -165,6 +168,8 @@ export default function SerrureriePage() {
           </div>
         </div>
       </section>
+
+      <Lannion />
 
       <Faq items={faq} />
 

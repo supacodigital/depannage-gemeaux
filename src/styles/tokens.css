@@ -137,6 +137,7 @@
   --color-line-strong: #c3ccd6;
   --color-on-dark-soft: rgb(var(--rgb-white) / 0.78);
   --color-on-dark-faint: rgb(var(--rgb-white) / 0.6);
+  --color-line-on-dark: rgb(var(--rgb-white) / 0.3);
 
   /* Échelle typographique (1rem = 10px) : 7 tailles, plus l'affichage géant du numéro */
   --step--1: 1.3rem;  /* étiquettes, mentions */

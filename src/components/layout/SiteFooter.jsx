@@ -10,6 +10,7 @@ const columns = [
     title: "Nos solutions",
     links: [
       { href: "/serrurerie", label: "Serrurerie" },
+      { href: "/serrurerie#lannion", label: "Serrurier à Lannion" },
       { href: "/tarifs", label: "Nos Tarifs" },
     ],
   },
